@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse AI | Навчимо місто дихати вільно</title>
+    <style>
+        /* CSS ЗМІННІ ТА БАЗОВІ НАЛАШТУВАННЯ */
+        :root {
+            --bg-light: #FAFAFC;
+            --text-dark: #1A1A1A;
+            --text-muted: #6E6E73;
+            --accent-green: #00C853;
+            --accent-hover: #00A844;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.04);
+            --shadow-accent: 0 12px 24px rgba(0, 200, 83, 0.25);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ДЕКОРАТИВНИЙ ФОН ДЛЯ GLASSMORPHISM */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #00C853;
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: #A7FFEB;
+            bottom: 20%;
+            left: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-50px, 50px) scale(1.1); }
+        }
+
+        /* ТИПОГРАФІКА */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+        }
+
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--text-dark) 0%, #4a4a4a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+        }
+
+        /* КОМПОНЕНТИ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            padding: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: white;
+            box-shadow: var(--shadow-accent);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(0, 200, 83, 0.35);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 64px auto;
+        }
+
+        section {
+            padding: 120px 0;
+        }
+
+        /* АНІМАЦІЇ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* НАВІГАЦІЯ */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 0 24px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-green);
+        }
+
+        .nav-btn {
+            padding: 10px 24px;
+            font-size: 0.95rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            margin-bottom: 40px;
+        }
+
+        .trust-badge {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ABOUT & PROBLEM SECTION */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .text-block h2 {
+            font-size: 2.2rem;
+            margin-bottom: 24px;
+        }
+
+        .text-block p {
+            margin-bottom: 20px;
+        }
+
+        .visual-card {
+            position: relative;
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.3));
+        }
+
+        .visual-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg at 50% 50%, #00C853 0deg, rgba(0, 200, 83, 0.1) 360deg);
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* FEATURES SECTION */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            padding: 40px 32px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 200, 83, 0.3);
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-md);
+            background: rgba(0, 200, 83, 0.1);
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .icon-box svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* METRICS SECTION */
+        .metrics-wrapper {
+            background: var(--text-dark);
+            border-radius: var(--radius-lg);
+            padding: 80px 48px;
+            color: white;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .metric-item h4 {
+            font-size: 4.5rem;
+            color: var(--accent-green);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .metric-item p {
+            color: #A0A0A0;
+            font-size: 1.1rem;
+        }
+
+        /* USE CASES SECTION */
+        .use-cases-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .use-case-row {
+            display: flex;
+            align-items: center;
+            padding: 32px;
+            gap: 32px;
+        }
+
+        .use-case-title {
+            flex: 0 0 300px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .use-case-text {
+            flex: 1;
+            font-size: 1.125rem;
+        }
+
+        /* FAQ SECTION */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 24px 32px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .faq-icon::before, .faq-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--accent-green);
+            border-radius: 2px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .faq-icon::before { width: 16px; height: 2px; }
+        .faq-icon::after { width: 2px; height: 16px; transition: var(--transition); }
+
+        .faq-item.active .faq-icon::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+            opacity: 0;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            padding: 0 32px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 32px 24px 32px;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            text-align: center;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #FFFFFF 100%);
+            border: 1px solid rgba(0, 200, 83, 0.2);
+            padding: 80px 40px;
+            border-radius: var(--radius-lg);
+        }
+
+        .cta-box h2 {
+            font-size: 3rem;
+        }
+
+        .cta-box p {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 64px 0;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            margin-top: 64px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-brand h3 {
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+        }
+
+        .footer-bottom {
+            margin-top: 48px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* АДАПТИВНІСТЬ */
+        @media (max-width: 992px) {
+            h1 { font-size: 3.2rem; }
+            .split-section { grid-template-columns: 1fr; gap: 40px; }
+            .visual-card { min-height: 300px; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .metrics-grid { gap: 24px; }
+            .metric-item h4 { font-size: 3.5rem; }
+            .use-case-row { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+            .use-case-title { flex: auto; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 80px 0; }
+            .features-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; gap: 40px; }
+            .metrics-wrapper { padding: 48px 24px; }
+            .footer-content { flex-direction: column; text-align: center; gap: 32px; }
+            .nav-btn { display: none; } /* Ховаємо кнопку в хедері на мобільному для чистоти */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background for Glassmorphism -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">EcoPulse<span>AI</span></a>
+            <a href="#cta" class="btn btn-primary nav-btn">Request Demo</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero-content reveal">
+                    <h1>Майбутнє міського дихання.</h1>
+                    <p>Перша ШІ-екосистема, яка не просто фіксує смог, а передбачає його. Захистіть своє здоров'я за допомогою алгоритмів машинного навчання.</p>
+                    <a href="#cta" class="btn btn-primary">Request Demo</a>
+                    <div class="trust-badge">Trusted by Smart Cities • Cloud & IoT ready</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Product Overview -->
+        <section id="about">
+            <div class="container split-section">
+                <div class="text-block reveal">
+                    <h2>Як працює EcoPulse AI</h2>
+                    <p>Ми об'єднуємо дані з тисяч міських IoT-сенсорів, метеостанцій та систем контролю трафіку в єдину нейромережу.</p>
+                    <p><strong>Результат</strong> — місто, яке реагує на загрозу ще до того, як рівень забруднення стане критичним. Ми створюємо невидимий щит чистого повітря для мегаполісів майбутнього.</p>
+                </div>
+                <div class="glass-panel visual-card reveal delay-1">
+                    <div class="visual-circle"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem and Solution -->
+        <section id="problem-solution">
+            <div class="container split-section">
+                <div class="glass-panel visual-card reveal" style="background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(26,26,26,0.05));">
+                    <!-- Імітація UI графіка -->
+                    <svg viewBox="0 0 200 100" width="80%" style="overflow: visible;">
+                        <path d="M0,80 Q50,20 100,50 T200,20" fill="none" stroke="#00C853" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="200" cy="20" r="6" fill="#00C853"/>
+                    </svg>
+                </div>
+                <div class="text-block reveal delay-1">
+                    <h2>Від моніторингу — до передбачення.</h2>
+                    <p>Звичайні датчики лише констатують факт. Люди дізнаються про небезпеку, коли вже дихають токсичним повітрям, а міська інфраструктура не встигає адаптуватися.</p>
+                    <p>EcoPulse AI аналізує потоки вітру та трафік, прогнозуючи еко-навантаження. <strong>Ви точно знаєте, чим дихатимете через 3 години, і маєте безпечний маршрут.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Ключові можливості</h2>
+                    <p>Інноваційні інструменти для персонального здоров'я та міської інфраструктури.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="glass-panel feature-card reveal">
+                        <div class="icon-box">
+                            <!-- Route Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                        </div>
+                        <h3>Персональні Еко-маршрути</h3>
+                        <p>Додаток будує найчистіший шлях для ваших прогулянок та пробіжок, оминаючи локальні зони смогу.</p>
+                    </div>
+                    <div class="glass-panel feature-card reveal delay-1">
+                        <div class="icon-box">
+                            <!-- Traffic Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 10h-1V6c0-1.1-.9-2-2-2H9C7.9 4 7 4.9 7 6v4H6c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2v-4h1c1.1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2zm-9-4h6v4H9V6zm6 14H9v-4h6v4zm0-6H9v-2h6v2z"/>
+                            </svg>
+                        </div>
+                        <h3>Оптимізація трафіку</h3>
+                        <p>ШІ автоматично коригує роботу світлофорів для зменшення викидів на перевантажених перехрестях.</p>
+                    </div>
+                    <div class="glass-panel feature-card reveal delay-2">
+                        <div class="icon-box">
+                            <!-- Leaf Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C12 20 22 14 22 4c0 0-2 2-5 4z"/>
+                            </svg>
+                        </div>
+                        <h3>Розумне озеленення</h3>
+                        <p>Аналітика теплових карт підказує міській владі райони, де критично не вистачає дерев.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics -->
+        <section id="metrics">
+            <div class="container reveal">
+                <div class="metrics-wrapper">
+                    <div class="section-header" style="margin-bottom: 48px; color: white;">
+                        <h2 style="color: white;">EcoPulse у цифрах</h2>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <h4>3h+</h4>
+                            <p>Точний прогноз якості повітря наперед</p>
+                        </div>
+                        <div class="metric-item">
+                            <h4>-70%</h4>
+                            <p>Зниження впливу смогу на користувача</p>
+                        </div>
+                        <div class="metric-item">
+                            <h4>98%</h4>
+                            <p>Точність предиктивної аналітики ШІ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section id="use-cases">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Для кого ми створені</h2>
+                    <p>Рішення, що адаптується під потреби кожного учасника міського життя.</p>
+                </div>
+                <div class="use-cases-grid">
+                    <div class="glass-panel use-case-row reveal">
+                        <div class="use-case-title">Для мешканців (B2C)</div>
+                        <div class="use-case-text">Захист здоров'я родини, планування безпечних тренувань на вулиці.</div>
+                    </div>
+                    <div class="glass-panel use-case-row reveal delay-1">
+                        <div class="use-case-title">Для міської влади (B2G)</div>
+                        <div class="use-case-text">Smart City Dashboard для управління інфраструктурою та виконання еко-квот.</div>
+                    </div>
+                    <div class="glass-panel use-case-row reveal delay-2">
+                        <div class="use-case-title">Для бізнесу (B2B)</div>
+                        <div class="use-case-text">Інтеграція нашого API в навігатори, додатки нерухомості та логістику.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Часті запитання</h2>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item reveal">
+                        <div class="faq-question">
+                            Чи потрібно купувати додаткове обладнання?
+                            <div class="faq-icon"></div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Ні. Для користувачів достатньо мобільного додатка. Для міст ми використовуємо існуючу мережу IoT-сенсорів.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal delay-1">
+                        <div class="faq-question">
+                            Звідки ШІ бере дані для аналізу?
+                            <div class="faq-icon"></div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>EcoPulse збирає відкриті дані з метеостанцій, супутників, камер трафіку та муніципальних датчиків у реальному часі.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal delay-2">
+                        <div class="faq-question">
+                            Як місто може підключити систему?
+                            <div class="faq-icon"></div>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Наше рішення постачається як SaaS. Ми інтегруємо платформу за 2-4 тижні без капітальних витрат на сервери.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="cta" class="cta-section">
+            <div class="container reveal">
+                <div class="cta-box glass-panel">
+                    <h2>Готові змінити своє місто?</h2>
+                    <p>Приєднуйтесь до пілотного проєкту. Зробіть інвестицію в екологію та технології майбутнього вже сьогодні.</p>
+                    <button class="btn btn-primary" onclick="alert('Demo request form would open here.')">Invest in Future</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>EcoPulse AI</h3>
+                    <p>Технології, що захищають здоров'я.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:invest@ecopulse.ai">invest@ecopulse.ai</a>
+                    <a href="#">2026 AI City Future Program</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 EcoPulse AI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Анімація появи елементів при скролі (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Анімація програється лише один раз
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // Зробити перший екран видимим одразу при завантаженні
+            setTimeout(() => {
+                document.querySelector('.hero-content').classList.add('active');
+            }, 100);
+
+            // 2. Логіка FAQ акордеону
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const currentItem = question.parentElement;
+                    const isActive = currentItem.classList.contains('active');
+                    
+                    // Закрити всі інші (опціонально, залишає відкритим лише один)
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // Якщо клікнутий елемент не був активним, відкриваємо його
+                    if (!isActive) {
+                        currentItem.classList.add('active');
+                    }
+                });
+            });
+
+            // 3. Плавний скрол для якірних посилань (резервний варіант, хоча в CSS вже є scroll-behavior)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+        });
+    </script>
+</body>
+</html>

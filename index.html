@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse AI — Навчимо місто дихати вільно</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+
+    <!-- BACKGROUND BLOBS -->
+    <div class="blob-container" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="main-nav">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8 2 4 5.5 4 10c0 2.8 1.5 5.3 3.8 6.8L7 21h10l-.8-4.2C18.5 15.3 20 12.8 20 10c0-4.5-4-8-8-8z"/>
+            <circle cx="12" cy="10" r="2.5" fill="rgba(255,255,255,0.5)"/>
+          </svg>
+        </div>
+        EcoPulse AI
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Як це працює</a></li>
+        <li><a href="#features">Можливості</a></li>
+        <li><a href="#metrics">Цифри</a></li>
+        <li><a href="#usecases">Для кого</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#" class="nav-cta" onclick="openModal(); return false;">Request Demo</a>
+      <button class="nav-burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="nav-mobile" id="mobile-nav">
+      <a href="#about" onclick="closeMobileNav()">Як це працює</a>
+      <a href="#features" onclick="closeMobileNav()">Можливості</a>
+      <a href="#metrics" onclick="closeMobileNav()">Цифри</a>
+      <a href="#usecases" onclick="closeMobileNav()">Для кого</a>
+      <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+      <a href="#" onclick="openModal(); closeMobileNav(); return false;" class="btn-primary" style="justify-content:center; margin-top:0.5rem;">Request Demo</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-badge">
+        <span class="hero-badge-dot">NEW</span>
+        Smart City • AI • Greentech • Healthtech
+      </div>
+      <h1 class="hero-title">
+        Майбутнє міського<br><span class="accent">дихання</span>
+      </h1>
+      <p class="hero-sub">
+        Перша ШІ-екосистема, яка не просто фіксує смог, а передбачає його. Захистіть своє здоров'я за допомогою алгоритмів машинного навчання.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" onclick="openModal(); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Request Demo
+        </a>
+        <a href="#about" class="btn-secondary">Дізнатись більше ↓</a>
+      </div>
+      <div class="hero-trust">Trusted by Smart Cities &nbsp;•&nbsp; Cloud &amp; IoT ready</div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div style="text-align:left; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div style="font-size:0.75rem; color:var(--gray); font-weight:600; letter-spacing:0.06em; text-transform:uppercase;">Карта якості повітря — Кропивницький, Live</div>
+            <div style="font-size:0.72rem; color:var(--green); font-weight:700; display:flex; align-items:center; gap:5px;"><span style="display:block;width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;"></span> Онлайн</div>
+          </div>
+          <div class="air-grid">
+            <div class="air-cell air-good" style="animation-delay:0.05s">Добре</div>
+            <div class="air-cell air-good" style="animation-delay:0.10s">28</div>
+            <div class="air-cell air-ok" style="animation-delay:0.15s">Помір.</div>
+            <div class="air-cell air-ok" style="animation-delay:0.20s">72</div>
+            <div class="air-cell air-good" style="animation-delay:0.25s">35</div>
+            <div class="air-cell air-warn" style="animation-delay:0.30s">Увага</div>
+            <div class="air-cell air-ok" style="animation-delay:0.35s">65</div>
+            <div class="air-cell air-good" style="animation-delay:0.40s">24</div>
+            <div class="air-cell air-bad" style="animation-delay:0.45s">Смог</div>
+            <div class="air-cell air-ok" style="animation-delay:0.50s">54</div>
+            <div class="air-cell air-good" style="animation-delay:0.55s">31</div>
+            <div class="air-cell air-good" style="animation-delay:0.60s">Добре</div>
+            <div class="air-cell air-warn" style="animation-delay:0.65s">88</div>
+            <div class="air-cell air-good" style="animation-delay:0.70s">19</div>
+          </div>
+          <div class="hero-card-footer">
+            <div class="metric-pill">
+              <div class="metric-pill-dot"></div>
+              <div>
+                <div class="metric-pill-text">AQI: 42 — Добре</div>
+                <div class="metric-pill-sub">Прогноз на +3год: 78 (Помірний)</div>
+              </div>
+            </div>
+            <div class="forecast-bar">
+              <div class="forecast-item"><span>Зараз</span><div class="forecast-dot" style="background:var(--green)"></div></div>
+              <div style="height:2px;width:28px;background:linear-gradient(90deg,var(--green),#FFC107);border-radius:2px;align-self:center;margin-bottom:2px;"></div>
+              <div class="forecast-item"><span>+1h</span><div class="forecast-dot" style="background:#FFC107"></div></div>
+              <div style="height:2px;width:28px;background:linear-gradient(90deg,#FFC107,#FF6D00);border-radius:2px;align-self:center;margin-bottom:2px;"></div>
+              <div class="forecast-item"><span>+3h</span><div class="forecast-dot" style="background:#FF6D00"></div></div>
+            </div>
+            <div style="font-size:0.78rem; color:var(--gray-light); font-weight:500;">98% точність ШІ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <div class="section-label">Як це працює</div>
+            <h2>Як працює EcoPulse AI</h2>
+            <p>Ми об'єднуємо дані з тисяч міських IoT-сенсорів, метеостанцій та систем контролю трафіку в єдину нейромережу. Наш ШІ аналізує ці потоки в реальному часі та будує точні предиктивні моделі.</p>
+            <p>Алгоритми машинного навчання враховують напрямки вітру, інтенсивність трафіку, промислові цикли та метеорологічні дані — усе разом для максимальної точності прогнозу.</p>
+            <p class="result-text">Результат — місто, яке реагує на загрозу ще до того, як рівень забруднення стане критичним.</p>
+          </div>
+          <div class="about-visual reveal reveal-delay-2">
+            <div class="flow-card">
+              <div class="flow-step">
+                <div class="flow-icon">🛰️</div>
+                <div class="flow-step-content">
+                  <h4>Збір даних</h4>
+                  <p>Тисячі IoT-сенсорів, супутники, метеостанції та камери трафіку передають дані в реальному часі.</p>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon">🧠</div>
+                <div class="flow-step-content">
+                  <h4>Нейромережа</h4>
+                  <p>Наша нейромережа аналізує мільйони параметрів і будує предиктивну модель якості повітря.</p>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon">📡</div>
+                <div class="flow-step-content">
+                  <h4>Передбачення</h4>
+                  <p>Точний прогноз якості повітря на 3 години вперед із точністю 98%.</p>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-icon">⚡</div>
+                <div class="flow-step-content">
+                  <h4>Дія</h4>
+                  <p>Автоматичне коригування трафіку, персональні маршрути та попередження для містян.</p>
+                </div>
+              </div>
+            </div>
+            <div class="float-badge">
+              <strong>3h+</strong>
+              <span>Точний прогноз вперед</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION -->
+    <section id="problem">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-label">Підхід</div>
+          <h2>Від моніторингу — до передбачення</h2>
+        </div>
+        <div class="ps-grid">
+          <div class="ps-card ps-card-problem reveal reveal-delay-1">
+            <div class="ps-icon">😮‍💨</div>
+            <h3>Проблема</h3>
+            <p>Звичайні датчики лише констатують факт. Люди дізнаються про небезпеку, коли вже дихають токсичним повітрям, а міська інфраструктура не встигає адаптуватися.</p>
+            <p style="margin-top:0.8rem; font-size:0.88rem; color:#c0392b; font-weight:500;">⚠ Реакція із запізненням — здоров'ю вже завдано шкоди.</p>
+          </div>
+          <div class="ps-card ps-card-solution reveal reveal-delay-2">
+            <div class="ps-icon">🌿</div>
+            <h3>Рішення EcoPulse AI</h3>
+            <p>EcoPulse AI аналізує потоки вітру та трафік, прогнозуючи еко-навантаження. Ми повідомляємо про небезпеку заздалегідь і автоматично адаптуємо місто.</p>
+            <div class="key-result">
+              ✓ Ви точно знаєте, чим дихатимете через 3 години, і маєте безпечний маршрут.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-label">Можливості</div>
+          <h2>Ключові можливості</h2>
+          <p>Комплексна ШІ-екосистема для захисту здоров'я містян і оптимізації міської інфраструктури.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon">🗺️</div>
+            <h3>Персональні Еко-маршрути</h3>
+            <p>Додаток будує найчистіший шлях для ваших прогулянок та пробіжок, оминаючи локальні зони смогу. Реального часу оновлення кожні 10 хвилин.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon">🚦</div>
+            <h3>Оптимізація трафіку</h3>
+            <p>ШІ автоматично коригує роботу світлофорів для зменшення викидів на перевантажених перехрестях. Менше заторів — чистіше повітря.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-3">
+            <div class="feature-icon">🌳</div>
+            <h3>Розумне озеленення</h3>
+            <p>Аналітика теплових карт підказує міській владі райони, де критично не вистачає дерев. Дані для прийняття обґрунтованих рішень.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section id="metrics">
+      <div class="container">
+        <div class="metrics-inner">
+          <div class="section-header reveal" style="margin-bottom:3rem;">
+            <div class="section-label">У цифрах</div>
+            <h2 style="color:white;">EcoPulse у цифрах</h2>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-card reveal reveal-delay-1">
+              <span class="metric-number">3h+</span>
+              <div class="metric-label">Точний прогноз якості повітря наперед</div>
+            </div>
+            <div class="metric-card reveal reveal-delay-2">
+              <span class="metric-number">-70%</span>
+              <div class="metric-label">Зниження впливу смогу на користувача</div>
+            </div>
+            <div class="metric-card reveal reveal-delay-3">
+              <span class="metric-number">98%</span>
+              <div class="metric-label">Точність предиктивної аналітики ШІ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section id="usecases">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-label">Аудиторія</div>
+          <h2>Для кого ми створені</h2>
+          <p>EcoPulse AI вирішує задачі різних аудиторій — від містян до урбаністів і технологічного бізнесу.</p>
+        </div>
+        <div class="usecases-grid">
+          <div class="usecase-card reveal reveal-delay-1">
+            <span class="uc-tag uc-b2c">B2C</span>
+            <div class="usecase-icon">👨‍👩‍👧</div>
+            <h3>Для мешканців</h3>
+            <p>Захист здоров'я родини, планування безпечних тренувань на вулиці. Персональні сповіщення та еко-маршрути прямо у смартфоні.</p>
+          </div>
+          <div class="usecase-card reveal reveal-delay-2">
+            <span class="uc-tag uc-b2g">B2G</span>
+            <div class="usecase-icon">🏛️</div>
+            <h3>Для міської влади</h3>
+            <p>Smart City Dashboard для управління інфраструктурою та виконання еко-квот. Аналітика та звітність для прийняття рішень на рівні міста.</p>
+          </div>
+          <div class="usecase-card reveal reveal-delay-3">
+            <span class="uc-tag uc-b2b">B2B</span>
+            <div class="usecase-icon">💼</div>
+            <h3>Для бізнесу</h3>
+            <p>Інтеграція нашого API в навігатори, додатки нерухомості та логістику. Відкритий API з документацією та підтримкою команди EcoPulse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom:3rem;">
+          <div class="section-label">FAQ</div>
+          <h2>Часті запитання</h2>
+        </div>
+        <div class="faq-wrap">
+          <div class="faq-item reveal reveal-delay-1">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-question-text">Яка ваша бізнес-модель (як стартап генерує дохід)?</span>
+              <div class="faq-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Ми працюємо за моделлю B2G/B2B SaaS. Місцеві органи влади платять за підписку на аналітичний Smart City Dashboard, а приватний бізнес (навігатори, логістика, real estate) купує доступ до нашого API. Додаток для громадян є безкоштовним для швидкого нарощування бази (User Acquisition).</div>
+            </div>
+          </div>
+          <div class="faq-item reveal reveal-delay-2">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-question-text">Наскільки легко масштабувати проєкт на нові міста?</span>
+              <div class="faq-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Максимально легко. Наш ШІ є hardware-agnostic (не залежить від конкретного обладнання). Ми підключаємось до вже існуючих місцевих IoT-датчиків та відкритих метеоданих, тому капітальні витрати для запуску в новому місті зведені до мінімуму.</div>
+            </div>
+          </div>
+          <div class="faq-item reveal reveal-delay-3">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-question-text"> У чому ваша перевага перед гігантами на кшталт Google або Apple Maps?</span>
+              <div class="faq-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Існуючі карти показують макро-дані екології постфактум. EcoPulse будує гіперлокальні мікрокліматичні моделі. Ми не просто констатуємо факт забруднення, ми прогнозуємо його переміщення з точністю до конкретної вулиці на години вперед.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+      <div class="container">
+        <div class="cta-inner reveal">
+          <h2>Готові <span>змінити</span><br>своє місто?</h2>
+          <p>Приєднуйтесь до пілотного проєкту. Зробіть інвестицію в екологію та технології майбутнього вже сьогодні.</p>
+          <div class="cta-buttons">
+            <a href="#" class="btn-primary" onclick="openModal(); return false;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Request Demo
+            </a>
+            <a href="mailto:invest@ecopulse.ai" class="btn-secondary">Invest in Future →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="nav-logo" style="color:white;">
+              <div class="nav-logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C8 2 4 5.5 4 10c0 2.8 1.5 5.3 3.8 6.8L7 21h10l-.8-4.2C18.5 15.3 20 12.8 20 10c0-4.5-4-8-8-8z"/>
+                  <circle cx="12" cy="10" r="2.5" fill="rgba(255,255,255,0.5)"/>
+                </svg>
+              </div>
+              EcoPulse AI
+            </a>
+            <p>Технології, що захищають здоров'я. Перша ШІ-платформа предиктивної аналітики якості повітря для розумних міст.</p>
+          </div>
+          <div class="footer-col">
+            <h5>Навігація</h5>
+            <ul>
+              <li><a href="#about">Як це працює</a></li>
+              <li><a href="#features">Можливості</a></li>
+              <li><a href="#metrics">У цифрах</a></li>
+              <li><a href="#usecases">Для кого</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Контакти</h5>
+            <ul>
+              <li><a href="mailto:invest@ecopulse.ai">invest@ecopulse.ai</a></li>
+              <li><a href="#">2026 AI City Future Program</a></li>
+              <li><a href="#" onclick="openModal(); return false;">Request Demo</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 <span class="green">EcoPulse AI</span>. Всі права захищені.</span>
+          <span>Навчимо місто дихати вільно 🌿</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" onclick="closeModal()" aria-label="Закрити">✕</button>
+        <div id="modal-form-wrap">
+          <h3 id="modal-title">Замовити Demo 🌿</h3>
+          <p>Залиште контакти — наша команда зв'яжеться з вами протягом 24 годин.</p>
+          <div class="modal-form">
+            <input type="text" id="m-name" placeholder="Ваше ім'я" autocomplete="name">
+            <input type="email" id="m-email" placeholder="Email адреса" autocomplete="email">
+            <select id="m-type">
+              <option value="" disabled selected>Ваша роль</option>
+              <option value="b2c">Мешканець міста (B2C)</option>
+              <option value="b2g">Міська влада / Держсектор (B2G)</option>
+              <option value="b2b">Бізнес / Технологічна компанія (B2B)</option>
+              <option value="investor">Інвестор</option>
+            </select>
+            <input type="text" id="m-city" placeholder="Місто / Організація">
+            <button type="button" class="btn-primary" onclick="submitForm()">
+              Надіслати запит →
+            </button>
+          </div>
+        </div>
+        <div class="modal-success" id="modal-success">
+          <div class="success-icon">🎉</div>
+          <h4>Запит отримано!</h4>
+          <p>Дякуємо! Наша команда зв'яжеться з вами протягом 24 годин. Разом зробимо місто чистішим.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Вгору">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
